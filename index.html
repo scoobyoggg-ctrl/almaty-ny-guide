@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новогодний гид по Алматы</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Алматы • Зима</span>
+      <h1>Новогодний гид по местам Алматы</h1>
+      <p>Тёплые кофейни, атмосферные рестораны и зимние точки, куда хочется заглянуть за настроением.</p>
+      <div class="hero-actions">
+        <a href="#places" class="btn btn-primary">Смотреть места</a>
+        <!-- Замените на ссылку вашего Telegram-канала -->
+        <a href="https://t.me/your_channel_name" target="_blank" rel="noopener" class="btn btn-tg">
+          Перейти в Telegram-канал
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="places" class="container">
+    <div class="filters">
+      <button class="filter-btn active" data-category="all">Все места</button>
+      <button class="filter-btn" data-category="coffee">Кофейни</button>
+      <button class="filter-btn" data-category="food">Рестораны</button>
+      <button class="filter-btn" data-category="walk">Зимний досуг</button>
+    </div>
+
+    <section class="grid" id="places-grid"></section>
+
+    <section class="tg-banner">
+      <div>
+        <h2>Больше подборок и афиша — в Telegram</h2>
+        <p>Публикуем свежие точки, зимние меню и анонсы. По вопросам размещения и рекламы — в личку канала.</p>
+      </div>
+      <a href="https://t.me/your_channel_name" target="_blank" rel="noopener" class="btn btn-primary">
+        Подписаться на канал
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Новогодний гид по Алматы • Связь и реклама: <a href="https://t.me/your_channel_name" target="_blank" rel="noopener">@your_channel_name</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
