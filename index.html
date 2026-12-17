@@ -3,66 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Новогодний гид по Алматы</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <title>Новогодний гид по Алматы • Манга-версия</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f1e3;
+      --paper-soft: #efe6d2;
+      --ink: #1f1d1b;
+      --ink-muted: #5c554e;
+      --accent-vermilion: #c94a38;
+      --accent-matcha: #4f775d;
+      --accent-gold: #c8963e;
+      --tg-blue: #229ed9;
+      --border: #23201e;
+      --shadow: 4px 4px 0px #23201e;
+      --shadow-hover: 7px 7px 0px #23201e;
+    }
 
-  <div class="garland" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span>
-  </div>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <header class="hero">
-    <div class="container">
-      <span class="badge">Алматы • Зима</span>
-      <h1>Новогодний гид по местам Алматы</h1>
-      <p>Тёплые кофейни, атмосферные рестораны и зимние точки, куда хочется заглянуть за настроением.</p>
-      <div class="hero-actions">
-        <a href="#places" class="btn btn-primary">Смотреть места</a>
-        <a href="https://t.me/almaty_map" target="_blank" rel="noopener" class="btn btn-tg">
-          Перейти в Telegram-канал
-        </a>
-      </div>
-    </div>
-  </header>
+    html {
+      scroll-behavior: smooth;
+    }
 
-  <main class="container">
-    <section class="weather-section">
-      <h2>Погода в Алматы на неделю</h2>
-      <div id="weather-grid" class="weather-grid">
-        <p class="weather-loading">Загружаем прогноз...</p>
-      </div>
-    </section>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(35, 32, 30, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, #faf5ea 0%, #f2e8d5 100%);
+      background-size: 22px 22px, 100% 100%;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-    <div id="places" class="filters">
-      <button class="filter-btn active" data-category="all">Все места</button>
-      <button class="filter-btn" data-category="coffee">Кофейни</button>
-      <button class="filter-btn" data-category="food">Рестораны</button>
-      <button class="filter-btn" data-category="walk">Зимний досуг</button>
-    </div>
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
 
-    <section class="grid" id="places-grid"></section>
+    .garland {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 12px 14px 4px;
+      border-bottom: 1.5px dashed rgba(35, 32, 30, 0.25);
+      background: rgba(250, 245, 234, 0.85);
+    }
 
-    <section class="tg-banner">
-      <div>
-        <h2>Больше подборок и афиша — в Telegram</h2>
-        <p>Публикуем свежие точки, зимние меню и анонсы. По вопросам размещения и рекламы — в личку канала.</p>
-      </div>
-      <a href="https://t.me/almaty_map" target="_blank" rel="noopener" class="btn btn-primary">
-        Подписаться на канал
-      </a>
-    </section>
-  </main>
+    .garland span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--accent-gold);
+      box-shadow: 0 0 8px rgba(200, 150, 62, 0.55);
+      animation: mangaTwinkle 2s infinite ease-in-out;
+    }
 
-  <footer class="footer">
-    <div class="container">
-      <p>Новогодний гид по Алматы • Связь и реклама: <a href="https://t.me/almaty_map" target="_blank" rel="noopener">@almaty_map</a></p>
-    </div>
-  </footer>
+    .garland span:nth-child(3n) {
+      background: var(--accent-vermilion);
+      box-shadow: 0 0 8px rgba(201, 74, 56, 0.55);
+      animation-delay: 0.45s;
+    }
 
-  <script src="script.js"></script>
-</body>
-</html>
+    .garland span:nth-child(3n + 1) {
+      background: var(--accent-matcha);
+      box-shadow: 0 0 8px rgba(79, 119, 93, 0.55);
+      animation-delay: 0.95s;
+    }
+
+    @keyframes mangaTwinkle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(2px) scale(0.85); opacity: 0.55; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 3;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Шапка в мягком манга-стиле */
+    .hero {
+      padding: 44px 0 36px;
+      border-bottom: 2px solid var(--border);
+      animation: panelEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .manga-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper-soft);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      box-shadow: 2px 2px 0px var(--border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.12;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .hero-script {
+      font-family: 'Bad Script', cursive;
+      color: var(--accent-vermilion);
+      font-size: 1.08em;
+    }
+
+    .hero p {
+      color: var(--ink-muted);
+      max-width: 640px;
+      font-size: 17px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Пружинистые кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition:
+        transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -4px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px) scale(0.98);
+      box-shadow: 1px 1px 0px var(--border);
+    }
+
+    .btn-primary {
+      background: var(--accent-vermilion);
+      color: #fffaf2;
+    }
+
+    .btn-tg {
+      background: var(--tg-blue);
+      color: #ffffff;
+    }
+
+    .btn-soft {
+      background: #fffaf0;
+      color: var(--ink);
+    }
+
+    main {
+      padding: 32px 0 64px;
+    }
+
+    /* Погода */
+    .weather-section {
+      margin-bottom: 34px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 12px;
+    }
+
+    .weather-card {
+      background: #fffaf0;
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0px var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .weather-card:hover {
+      transform: translate(-2px, -4px);
+      box-shadow: 5px 6px 0px var(--border);
+    }
+
+    .weather-day {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-vermilion);
+      text-transform: capitalize;
+    }
+
+    .weather-temp {
+      font-size: 21px;
+      font-weight: 700;
+      margin: 4px 0 2px;
+    }
+
+    .weather-night {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Вкладки категорий и районов */
+    .controls-box {
+      background: rgba(255, 250, 240, 0.75);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
