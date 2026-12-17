@@ -7,7 +7,13 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="garland" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span>
+  </div>
 
   <header class="hero">
     <div class="container">
@@ -16,16 +22,22 @@
       <p>Тёплые кофейни, атмосферные рестораны и зимние точки, куда хочется заглянуть за настроением.</p>
       <div class="hero-actions">
         <a href="#places" class="btn btn-primary">Смотреть места</a>
-        <!-- Замените на ссылку вашего Telegram-канала -->
-        <a href="https://t.me/your_channel_name" target="_blank" rel="noopener" class="btn btn-tg">
+        <a href="https://t.me/almaty_map" target="_blank" rel="noopener" class="btn btn-tg">
           Перейти в Telegram-канал
         </a>
       </div>
     </div>
   </header>
 
-  <main id="places" class="container">
-    <div class="filters">
+  <main class="container">
+    <section class="weather-section">
+      <h2>Погода в Алматы на неделю</h2>
+      <div id="weather-grid" class="weather-grid">
+        <p class="weather-loading">Загружаем прогноз...</p>
+      </div>
+    </section>
+
+    <div id="places" class="filters">
       <button class="filter-btn active" data-category="all">Все места</button>
       <button class="filter-btn" data-category="coffee">Кофейни</button>
       <button class="filter-btn" data-category="food">Рестораны</button>
@@ -39,7 +51,7 @@
         <h2>Больше подборок и афиша — в Telegram</h2>
         <p>Публикуем свежие точки, зимние меню и анонсы. По вопросам размещения и рекламы — в личку канала.</p>
       </div>
-      <a href="https://t.me/your_channel_name" target="_blank" rel="noopener" class="btn btn-primary">
+      <a href="https://t.me/almaty_map" target="_blank" rel="noopener" class="btn btn-primary">
         Подписаться на канал
       </a>
     </section>
@@ -47,7 +59,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>Новогодний гид по Алматы • Связь и реклама: <a href="https://t.me/your_channel_name" target="_blank" rel="noopener">@your_channel_name</a></p>
+      <p>Новогодний гид по Алматы • Связь и реклама: <a href="https://t.me/almaty_map" target="_blank" rel="noopener">@almaty_map</a></p>
     </div>
   </footer>
 
