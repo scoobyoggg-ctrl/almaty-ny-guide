@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Новогодний гид по Алматы • Манга-версия</title>
+  <title>Новогодний гид по Алматы</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,15 +22,8 @@
       --shadow-hover: 7px 7px 0px #23201e;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -45,24 +38,29 @@
       overflow-x: hidden;
     }
 
+    /* Снег строго на фоне, не перекрывает контент */
     #snow-canvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 2;
+      z-index: 0;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 5;
     }
 
     .garland {
-      position: relative;
-      z-index: 4;
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding: 12px 14px 4px;
+      padding: 12px 14px 6px;
       border-bottom: 1.5px dashed rgba(35, 32, 30, 0.25);
-      background: rgba(250, 245, 234, 0.85);
+      background: rgba(250, 245, 234, 0.9);
     }
 
     .garland span {
@@ -72,73 +70,53 @@
       border: 1.5px solid var(--border);
       background: var(--accent-gold);
       box-shadow: 0 0 8px rgba(200, 150, 62, 0.55);
-      animation: mangaTwinkle 2s infinite ease-in-out;
+      animation: twinkle 2s infinite ease-in-out;
     }
+    .garland span:nth-child(3n) { background: var(--accent-vermilion); animation-delay: 0.4s; }
+    .garland span:nth-child(3n + 1) { background: var(--accent-matcha); animation-delay: 0.9s; }
 
-    .garland span:nth-child(3n) {
-      background: var(--accent-vermilion);
-      box-shadow: 0 0 8px rgba(201, 74, 56, 0.55);
-      animation-delay: 0.45s;
-    }
-
-    .garland span:nth-child(3n + 1) {
-      background: var(--accent-matcha);
-      box-shadow: 0 0 8px rgba(79, 119, 93, 0.55);
-      animation-delay: 0.95s;
-    }
-
-    @keyframes mangaTwinkle {
-      0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
-      50% { transform: translateY(2px) scale(0.85); opacity: 0.55; }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.8); opacity: 0.5; }
     }
 
     .container {
-      position: relative;
-      z-index: 3;
-      max-width: 1060px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* Шапка в мягком манга-стиле */
     .hero {
       padding: 44px 0 36px;
       border-bottom: 2px solid var(--border);
-      animation: panelEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .manga-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      display: inline-block;
       background: var(--paper-soft);
-      color: var(--ink);
       border: 2px solid var(--border);
       box-shadow: 2px 2px 0px var(--border);
       padding: 5px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.02em;
       margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: clamp(32px, 5vw, 50px);
-      line-height: 1.12;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.15;
       margin-bottom: 14px;
-      color: var(--ink);
     }
 
     .hero-script {
       font-family: 'Bad Script', cursive;
       color: var(--accent-vermilion);
-      font-size: 1.08em;
     }
 
     .hero p {
       color: var(--ink-muted);
-      max-width: 640px;
+      max-width: 620px;
       font-size: 17px;
       margin-bottom: 24px;
     }
@@ -146,86 +124,44 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
-    /* Пружинистые кнопки */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       padding: 12px 20px;
       border-radius: 12px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 15px;
       border: 2px solid var(--border);
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition:
-        transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
-        box-shadow 0.2s ease,
-        background-color 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.2s ease;
     }
 
     .btn:hover {
-      transform: translate(-2px, -4px) scale(1.02);
+      transform: translate(-2px, -4px);
       box-shadow: var(--shadow-hover);
     }
 
-    .btn:active {
-      transform: translate(2px, 2px) scale(0.98);
-      box-shadow: 1px 1px 0px var(--border);
-    }
+    .btn-primary { background: var(--accent-vermilion); color: #fffaf2; }
+    .btn-tg { background: var(--tg-blue); color: #ffffff; }
 
-    .btn-primary {
-      background: var(--accent-vermilion);
-      color: #fffaf2;
-    }
+    main { padding: 32px 0 60px; }
 
-    .btn-tg {
-      background: var(--tg-blue);
-      color: #ffffff;
-    }
-
-    .btn-soft {
-      background: #fffaf0;
-      color: var(--ink);
-    }
-
-    main {
-      padding: 32px 0 64px;
-    }
-
-    /* Погода */
-    .weather-section {
-      margin-bottom: 34px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .section-head h2 {
+    .section-title {
       font-size: 21px;
       font-weight: 700;
-    }
-
-    .section-note {
-      font-size: 13px;
-      color: var(--ink-muted);
+      margin-bottom: 14px;
     }
 
     .weather-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
       gap: 12px;
+      margin-bottom: 32px;
     }
 
     .weather-card {
@@ -235,39 +171,371 @@
       border-radius: 14px;
       padding: 12px;
       text-align: center;
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
     }
 
-    .weather-card:hover {
-      transform: translate(-2px, -4px);
-      box-shadow: 5px 6px 0px var(--border);
-    }
+    .weather-day { font-size: 13px; font-weight: 700; color: var(--accent-vermilion); }
+    .weather-temp { font-size: 20px; font-weight: 700; margin: 4px 0; }
+    .weather-night { font-size: 12px; color: var(--ink-muted); }
 
-    .weather-day {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-vermilion);
-      text-transform: capitalize;
-    }
-
-    .weather-temp {
-      font-size: 21px;
-      font-weight: 700;
-      margin: 4px 0 2px;
-    }
-
-    .weather-night {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    /* Вкладки категорий и районов */
     .controls-box {
-      background: rgba(255, 250, 240, 0.75);
+      background: rgba(255, 250, 240, 0.9);
       border: 2px solid var(--border);
       box-shadow: var(--shadow);
       border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 28px;
+      padding: 16px;
+      margin-bottom: 24px;
       display: flex;
       flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .tab-btn {
+      background: #fffaf0;
+      color: var(--ink);
+      border: 2px solid var(--border);
+      box-shadow: 2px 2px 0px var(--border);
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .tab-btn:hover { transform: translateY(-2px); }
+    .tab-btn.active { background: var(--accent-matcha); color: #fffaf2; }
+    .district-btn.active { background: var(--accent-gold); color: var(--ink); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .place-card {
+      background: #fffaf0;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.25s ease, box-shadow 0.2s ease;
+    }
+
+    .place-card:hover {
+      transform: translate(-2px, -6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--paper-soft);
+    }
+
+    .card-district { font-size: 12px; font-weight: 700; color: var(--accent-vermilion); }
+    .place-card h3 { font-size: 19px; margin-bottom: 6px; }
+    .place-card p { font-size: 14px; color: var(--ink-muted); }
+
+    .card-footer {
+      border-top: 1.5px dashed rgba(35, 32, 30, 0.22);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-vibe { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+
+    .card-tg-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--tg-blue);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0px var(--border);
+    }
+
+    .tg-banner {
+      margin-top: 40px;
+      background: #fffaf0;
+      border: 2px solid var(--border);
+      box-shadow: 5px 5px 0px var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer {
+      border-top: 2px solid var(--border);
+      background: rgba(250, 245, 234, 0.95);
+      padding: 20px 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .footer a { color: var(--ink); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <div class="page-content">
+    <div class="garland">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <header class="hero">
+      <div class="container">
+        <span class="manga-tag">✦ Алматы • Зимний выпуск</span>
+        <h1>Новогодний гид по Алматы — <span class="hero-script">тёплые кадры зимы</span></h1>
+        <p>Уютные кофейни, атмосферные рестораны и прогулочные точки по разным районам города. Все подробные обзоры — в нашем Telegram-канале.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary">Смотреть места</a>
+          <a href="https://t.me/almaty_map" target="_blank" rel="noopener noreferrer" class="btn btn-tg">Перейти в @almaty_map</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <h2 class="section-title">Погода в Алматы на 7 дней</h2>
+      <div id="weather-grid" class="weather-grid">
+        <div class="weather-card">Загружаем прогноз...</div>
+      </div>
+
+      <section id="catalog">
+        <h2 class="section-title">Места по категориям и районам</h2>
+        <div class="controls-box">
+          <div class="filter-row" id="category-tabs">
+            <span class="filter-label">Категория:</span>
+            <button class="tab-btn active" data-category="all">Все места</button>
+            <button class="tab-btn" data-category="coffee">Кофейни</button>
+            <button class="tab-btn" data-category="food">Рестораны</button>
+            <button class="tab-btn" data-category="walk">Зимний досуг</button>
+          </div>
+          <div class="filter-row" id="district-tabs">
+            <span class="filter-label">Район:</span>
+            <button class="tab-btn district-btn active" data-district="all">Все районы</button>
+            <button class="tab-btn district-btn" data-district="bostandyk">Бостандыкский</button>
+            <button class="tab-btn district-btn" data-district="medeu">Медеуский</button>
+            <button class="tab-btn district-btn" data-district="almaly">Алмалинский</button>
+            <button class="tab-btn district-btn" data-district="auezov">Ауэзовский</button>
+          </div>
+        </div>
+        <div class="grid" id="places-grid"></div>
+      </section>
+
+      <section class="tg-banner">
+        <div>
+          <h2>Больше точек и афиша — в @almaty_map</h2>
+          <p>По вопросам рекламы и размещения заведений пишите в Telegram-канал.</p>
+        </div>
+        <a href="https://t.me/almaty_map" target="_blank" rel="noopener noreferrer" class="btn btn-tg">Открыть Telegram</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Новогодний гид по Алматы • <a href="https://t.me/almaty_map" target="_blank" rel="noopener noreferrer">@almaty_map</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const CHANNEL_LINK = "https://t.me/almaty_map";
+
+    const places = [
+      {
+        name: "Кофейня у парка в Бостандыкском",
+        category: "coffee",
+        categoryLabel: "Кофейня",
+        district: "bostandyk",
+        districtLabel: "Бостандыкский р-н",
+        vibe: "Пряный латте и мягкий свет",
+        description: "Тихий уголок согреться после прогулки и поймать зимнее настроение."
+      },
+      {
+        name: "Камерный ужин в Медеуском",
+        category: "food",
+        categoryLabel: "Ресторан",
+        district: "medeu",
+        districtLabel: "Медеуский р-н",
+        vibe: "Тёплый зал и горный воздух",
+        description: "Атмосферное место для вечерних встреч с друзьями и новогодней музыки."
+      },
+      {
+        name: "Вечерние огни в Алмалинском",
+        category: "walk",
+        categoryLabel: "Зимний досуг",
+        district: "almaly",
+        districtLabel: "Алмалинский р-н",
+        vibe: "Огни центра",
+        description: "Идеальный маршрут на вечер: гирлянды, горячий чай с собой и прогулки."
+      },
+      {
+        name: "Уютная точка в Ауэзовском",
+        category: "coffee",
+        categoryLabel: "Кофейня",
+        district: "auezov",
+        districtLabel: "Ауэзовский р-н",
+        vibe: "Десерты и какао",
+        description: "Свежая выпечка и тёплый напиток рядом с домом."
+      },
+      {
+        name: "Зимний ужин в центре",
+        category: "food",
+        categoryLabel: "Ресторан",
+        district: "almaly",
+        districtLabel: "Центр Алматы",
+        vibe: "Праздничное меню",
+        description: "Хороший вариант для выходного вечера или предновогодней встречи."
+      },
+      {
+        name: "Снежная прогулка в сторону гор",
+        category: "walk",
+        categoryLabel: "Зимний досуг",
+        district: "medeu",
+        districtLabel: "Медеуский р-н",
+        vibe: "Зимние пейзажи",
+        description: "Свежий морозный воздух, виды на горы и отличные кадры."
+      }
+    ];
+
+    let activeCategory = "all";
+    let activeDistrict = "all";
+    const gridEl = document.getElementById("places-grid");
+
+    function renderPlaces() {
+      const filtered = places.filter((item) =>
+        (activeCategory === "all" || item.category === activeCategory) &&
+        (activeDistrict === "all" || item.district === activeDistrict)
+      );
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<p>В этом сочетании пока нет мест. Выберите «Все районы».</p>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((p) => `
+        <article class="place-card">
+          <div>
+            <div class="card-top">
+              <span class="card-tag">${p.categoryLabel}</span>
+              <span class="card-district">${p.districtLabel}</span>
+            </div>
+            <h3>${p.name}</h3>
+            <p>${p.description}</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-vibe">${p.vibe}</span>
+            <a class="card-tg-btn" href="${CHANNEL_LINK}" target="_blank" rel="noopener noreferrer">В Telegram →</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll("#category-tabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#category-tabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderPlaces();
+      });
+    });
+
+    document.querySelectorAll("#district-tabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#district-tabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeDistrict = btn.dataset.district;
+        renderPlaces();
+      });
+    });
+
+    renderPlaces();
+
+    async function loadWeather() {
+      const box = document.getElementById("weather-grid");
+      try {
+        const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=43.2567&longitude=76.9286&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FAlmaty&forecast_days=7");
+        const data = await res.json();
+        box.innerHTML = data.daily.time.map((d, i) => {
+          const dt = new Date(d + "T12:00:00");
+          const label = i === 0 ? "Сегодня" : dt.toLocaleDateString("ru-RU", { weekday: "short", day: "numeric" });
+          const max = Math.round(data.daily.temperature_2m_max[i]);
+          const min = Math.round(data.daily.temperature_2m_min[i]);
+          return `<div class="weather-card">
+            <div class="weather-day">${label}</div>
+            <div class="weather-temp">${max > 0 ? "+" + max : max}°C</div>
+            <div class="weather-night">ночью ${min > 0 ? "+" + min : min}°C</div>
+          </div>`;
+        }).join("");
+      } catch {
+        box.innerHTML = `<div class="weather-card">Нет связи с погодой</div>`;
+      }
+    }
+    loadWeather();
+
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let w, h, flakes;
+    function init() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 50 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 2.2 + 1, vy: Math.random() * 0.8 + 0.4, vx: Math.random() * 0.4 - 0.2
+      }));
+    }
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.8)";
+      flakes.forEach((f) => {
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        f.y += f.vy; f.x += f.vx;
+        if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+        if (f.x > w) f.x = 0; if (f.x < 0) f.x = w;
+      });
+      requestAnimationFrame(loop);
+    }
+    window.addEventListener("resize", init);
+    init();
+    loop();
+  </script>
+</body>
+</html>
